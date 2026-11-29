@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  /* Phia: light serif display type, tight leading, normal tracking */
+  h1, h2, h3, h4 { @apply font-serif font-light tracking-normal text-cocoa; line-height: 1.02; }
+  h1 em, h2 em { @apply font-light italic; }
+  ::selection { background: #efe8fa; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-12; }
+  /* small sans label: 12px medium, no all-caps */
+  .eyebrow { @apply font-sans text-[12px] font-medium tracking-[0.24px] text-muted; }
+  .link-underline { @apply underline decoration-line underline-offset-4 transition-opacity duration-200 hover:opacity-70; }
+  .skeleton { @apply relative overflow-hidden rounded-[8px] bg-surface; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent; animation: shimmer 1.4s infinite; }
+  .prose-kv p { @apply mb-4 text-[16px] leading-[26px] text-ink/90; }
+  .prose-kv h2 { @apply mb-3 mt-8 text-3xl; }
+  .section { @apply w-full py-16 md:py-24; }
+  .display-lg { @apply font-serif text-[40px] font-light leading-[1.02] md:text-[64px]; }
+  .display-md { @apply font-serif text-[32px] font-light leading-[1.05] md:text-[48px]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Till receipt: print only the receipt, sized for an 80mm thermal printer. */
+@media print {
+  body * { visibility: hidden !important; }
+  .receipt-print, .receipt-print * { visibility: visible !important; }
+  .receipt-print { position: absolute; left: 0; top: 0; width: 80mm; padding: 4mm; color: #000; background: #fff; font-size: 12px; }
+  @page { margin: 0; size: 80mm auto; }
+}
+
+/* Keep browser autofill from painting inputs pale blue. */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #2b2433 !important;
+  caret-color: #2b2433;
+  transition: background-color 9999s ease-in-out 0s;
+}

@@ -1,0 +1,36 @@
+import type { NextConfig } from "next";
+
+const API = process.env.API_INTERNAL_URL ?? "http://localhost:4000";
+const supabaseHost = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).hostname : undefined;
+
+const config: NextConfig = {
+  transpilePackages: ["@kivana/shared"],
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost }] : [],
+  },
+  // Same-origin proxy: the browser only talks to Next, which forwards /api to Fastify.
+  // This lets the API use httpOnly SameSite cookies without cross-site CORS.
+  async redirects() {
+    return [
+      { source: "/policies/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/policies/terms", destination: "/terms", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${API}/api/:path*` }];
+  },
+  async headers() {
+    return [{
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ],
+    }];
+  },
+};
+export default config;

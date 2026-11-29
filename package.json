@@ -1,0 +1,17 @@
+{
+  "name": "kivana-care",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @kivana/api --filter @kivana/web dev",
+    "dev:api": "pnpm --filter @kivana/api dev",
+    "dev:web": "pnpm --filter @kivana/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "seed": "pnpm --filter @kivana/api seed",
+    "gen:types": "supabase gen types typescript --linked > packages/shared/src/database.types.ts",
+    "lint": "echo \"No linter configured yet (see README > Known issues)\""
+  }
+}
