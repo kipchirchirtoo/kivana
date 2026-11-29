@@ -7,6 +7,9 @@ const config: NextConfig = {
   transpilePackages: ["@kivana/shared"],
   poweredByHeader: false,
   images: {
+    // Vercel's /_next/image optimizer is not reachable through multi-service routing (404), so serve the
+    // (already resized) originals directly there. Local dev and other hosts keep optimization.
+    unoptimized: !!process.env.VERCEL,
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost }] : [],
   },
