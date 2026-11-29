@@ -19,6 +19,9 @@ const config: NextConfig = {
     ];
   },
   async rewrites() {
+    // On Vercel the top-level vercel.json rewrite sends /api/* straight to the api service, so Next must not
+    // proxy it (and bindings are not available while building). Everywhere else Next proxies to Fastify.
+    if (process.env.VERCEL) return [];
     return [{ source: "/api/:path*", destination: `${API}/api/:path*` }];
   },
   async headers() {

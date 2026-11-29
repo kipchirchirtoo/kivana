@@ -7,3 +7,5 @@ dist
 
 # third-party reference material, not part of the project
 design.txt
+.env.production
+.env.*.local

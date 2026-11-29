@@ -125,6 +125,7 @@ The back office lives at `/admin` and the in-store till at `/pos`; in production
 
 ## Deployment
 
+- **Vercel (recommended, one project, two services):** see [docs/VERCEL.md](docs/VERCEL.md) and the root `vercel.json`.
 - **Web**: Vercel / any Node host. Set `API_INTERNAL_URL` to the API's URL and `NEXT_PUBLIC_SITE_URL` to the public URL.
 - **API**: any Node host (Fly.io, Railway, Render, a VM). `pnpm --filter @kivana/api start`. Set every variable in `.env.example`, `COOKIE_SECURE=true`, `WEB_ORIGIN` to every real origin (storefront + `admin.` + `pos.` subdomains, comma-separated). It must be reachable by Safaricom over public HTTPS for the M-PESA callback.
 - Put web and API behind the **same site/domain** (e.g. the web app proxies `/api`) so cookies stay first-party.

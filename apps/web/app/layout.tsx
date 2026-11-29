@@ -9,6 +9,10 @@ import { StoreChrome } from "@/components/layout/store-chrome";
 const serif = Newsreader({ subsets: ["latin"], weight: ["300", "400"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
+// Store settings (logo, announcement, contact) come from the API at request time. The API is not reachable
+// while building on Vercel, so never bake those values into static pages.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   return {

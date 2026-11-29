@@ -50,11 +50,20 @@ export const qs = (params: Record<string, string | number | boolean | null | und
   return s ? `?${s}` : "";
 };
 
+/**
+ * Absolute URL of an API route for server-side calls. API_INTERNAL_URL is either set by hand (local dev,
+ * other hosts) or injected by Vercel's service binding (an absolute base URL, trailing slash not guaranteed).
+ * The API mounts all routes under /api, so we always append "api/...".
+ */
+export function apiUrl(path: string) {
+  const raw = process.env.API_INTERNAL_URL ?? "http://localhost:4000";
+  return new URL(`api${path}`, raw.endsWith("/") ? raw : `${raw}/`).toString();
+}
+
 /** Server components: talk to Fastify directly. Returns null if the API is unreachable so pages can render a friendly state. */
 export async function serverApi<T = any>(path: string, revalidate = 30): Promise<Envelope<T> | null> {
-  const base = process.env.API_INTERNAL_URL ?? "http://localhost:4000";
   try {
-    const res = await fetch(`${base}/api${path}`, { next: { revalidate }, signal: AbortSignal.timeout(4000) });
+    const res = await fetch(apiUrl(path), { next: { revalidate }, signal: AbortSignal.timeout(4000) });
     if (res.status === 404) return null;
     return await parse<T>(res);
   } catch {
