@@ -39,4 +39,6 @@ export function middleware(req: NextRequest) {
 export const config = {
   // Skip Next internals and the API proxy; static files are passed through in the handler.
   matcher: ["/((?!_next/|api/).*)"],
+  // Vercel multi-service projects do not support the Edge runtime, so run middleware on Node.js (stable in Next 15.5+).
+  runtime: "nodejs",
 };
