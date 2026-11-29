@@ -5,7 +5,7 @@
       "root": "apps/api",
       "framework": "fastify",
       "buildCommand": "pnpm bundle",
-      "entrypoint": "dist/server.mjs"
+      "entrypoint": "server.mjs"
     },
     "web": {
       "root": "apps/web",
